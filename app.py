@@ -34,14 +34,17 @@ def fetch():
         "name": data.get("title"),
         "package": data.get("appId"),
         "developer": data.get("developer"),
-        "developerId": data.get("developerId"),
         "developerEmail": data.get("developerEmail"),
-        "developerWebsite": data.get("developerWebsite"),
-        "developerAddress": data.get("developerAddress"),
         "category": data.get("genre"),
-        "categoryId": data.get("genreId"),
-        "icon": data.get("icon"),
-        "headerImage": data.get("headerImage")
+        "icon": data.get("icon")
+    },
+
+    "version":{
+        "latestVersion": data.get("version"),
+        "updatedOn": data.get("updated"),
+        "releasedOn": data.get("released"),
+        "changelog": data.get("recentChanges"),
+        "androidRequired": data.get("androidVersion")
     },
 
     "stats":{
@@ -49,41 +52,12 @@ def fetch():
         "ratings": data.get("ratings"),
         "reviews": data.get("reviews"),
         "installs": data.get("installs"),
-        "realInstalls": data.get("realInstalls"),
-        "minInstalls": data.get("minInstalls"),
-        "histogram": data.get("histogram")
-    },
-
-    "version":{
-        "version": data.get("version"),
-        "updated": data.get("updated"),
-        "released": data.get("released"),
-        "recentChanges": data.get("recentChanges")
-    },
-
-    "media":{
-        "screenshots": data.get("screenshots"),
-        "video": data.get("video"),
-        "videoImage": data.get("videoImage")
+        "realInstalls": data.get("realInstalls")
     },
 
     "description":{
         "short": data.get("summary"),
         "full": data.get("description")
-    },
-
-    "extra":{
-        "androidVersion": data.get("androidVersion"),
-        "contentRating": data.get("contentRating"),
-        "privacyPolicy": data.get("privacyPolicy"),
-        "adSupported": data.get("adSupported"),
-        "containsAds": data.get("containsAds"),
-        "free": data.get("free"),
-        "price": data.get("price"),
-        "currency": data.get("currency"),
-        "sale": data.get("sale"),
-        "saleTime": data.get("saleTime"),
-        "originalPrice": data.get("originalPrice")
     }
 
 })
