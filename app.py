@@ -1,6 +1,7 @@
 from flask import Flask, request, jsonify
 import re
 from google_play_scraper import app as gp
+from datetime import datetime, timezone, timedelta
 
 app = Flask(__name__)
 
@@ -28,39 +29,20 @@ def fetch():
     try:
         data = gp(package, lang="en", country="in")
 
+        # convert timestamp → IST
+        ist = timezone(timedelta(hours=5, minutes=30))
+        updated = data.get("updated")
+
+        if updated:
+            updated = datetime.fromtimestamp(updated, ist).strftime("%d %B %Y %I:%M %p IST")
+
         return jsonify({
-
-    "basic":{
-        "name": data.get("title"),
-        "package": data.get("appId"),
-        "developer": data.get("developer"),
-        "developerEmail": data.get("developerEmail"),
-        "category": data.get("genre"),
-        "icon": data.get("icon")
-    },
-
-    "version":{
-        "latestVersion": data.get("version"),
-        "updatedOn": data.get("updated"),
-        "releasedOn": data.get("released"),
-        "changelog": data.get("recentChanges"),
-        "androidRequired": data.get("androidVersion")
-    },
-
-    "stats":{
-        "rating": data.get("score"),
-        "ratings": data.get("ratings"),
-        "reviews": data.get("reviews"),
-        "installs": data.get("installs"),
-        "realInstalls": data.get("realInstalls")
-    },
-
-    "description":{
-        "short": data.get("summary"),
-        "full": data.get("description")
-    }
-
-})
+            "name": data.get("title"),
+            "icon": data.get("icon"),
+            "package": data.get("appId"),
+            "latest_version": data.get("version"),
+            "updated_on": updated
+        })
 
     except Exception as e:
         return {"error":str(e)},500
